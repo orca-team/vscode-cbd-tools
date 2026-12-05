@@ -1,5 +1,6 @@
 import { existsSync } from 'fs';
 import { basename, dirname, isAbsolute, relative, resolve } from 'path';
+import { resolveIndexForwardTarget } from './indexForwardUtils';
 
 /**
  * 根据当前文件名称，替换文件后缀，如果文件存在，则返回文件路径，否则返回空字符串
@@ -66,7 +67,10 @@ export function quickJumpToIndex(currentFile: string, rootPath: string): string 
     for (const indexFileName of indexFileNames) {
       const indexFilePath = `${currentDir}/${indexFileName}`;
       if (existsSync(indexFilePath)) {
-        return indexFilePath;
+        // 当前目录入口保持原行为；只有外层入口才识别默认导出转发。
+        return resolve(currentDir) === resolve(dirname(currentFile))
+          ? indexFilePath
+          : resolveIndexForwardTarget(indexFilePath, currentFile, root);
       }
     }
 
