@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.3.0
+
+### Minor Changes
+
+- cce01c6: 新增「快速跳转至 package.json」命令，从当前文件所在目录向上查找并打开最近的 `package.json`。查找范围包含当前文件所属的工作区根目录；文件不属于工作区时，查到文件系统根目录。
+
 ## 2.2.1
 
 ### Patch Changes
