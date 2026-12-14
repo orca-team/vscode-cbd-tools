@@ -65,7 +65,7 @@
 
 ### Feature 3 快速跳转
 
-预设了多种快速跳转命令，可以快速跳转到同名的 CSS/LESS 等样式文件、JS/TS 等脚本文件、vue 文件，以及当前目录或外层目录的 index 文件。
+预设了多种快速跳转命令，可以快速跳转到同名的 CSS/LESS 等样式文件、JS/TS 等脚本文件、vue 文件，以及当前目录或外层目录的 index 和 `package.json` 文件。
 注：默认快捷键设置的是二级快捷键，即先按下 `Ctrl+K`，再立刻按下 `Ctrl+J`。
 
 | 命令 ID                       | 功能                                 | 默认快捷键              |
@@ -74,3 +74,6 @@
 | `cbd-tools.quick-jump-to-js`    | 快速跳转到同名的 JS/TS 等脚本文件    | `Ctrl/Cmd+K Ctrl/Cmd+J` |
 | `cbd-tools.quick-jump-to-vue`   | 快速跳转到同名的 vue 文件            | -                       |
 | `cbd-tools.quick-jump-to-index` | 快速跳转到当前目录或外层目录的 index 文件 | -                    |
+| `cbd-tools.quick-jump-to-package-json` | 快速跳转到最近一层 `package.json` | -                       |
+
+在命令面板（`F1`）运行「快速跳转至 package.json」。它从当前文件所在目录逐层向上查找，打开第一个找到的 `package.json`。查找范围包含文件所属的工作区根目录，但不会越过它；若文件不属于任何工作区，则查找到文件系统根目录。

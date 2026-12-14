@@ -1,5 +1,5 @@
-import { existsSync } from 'fs';
-import { basename, dirname, isAbsolute, relative, resolve } from 'path';
+import { existsSync, statSync } from 'fs';
+import { basename, dirname, isAbsolute, join, parse, relative, resolve, sep } from 'path';
 import { resolveIndexForwardTarget } from './indexForwardUtils';
 
 /**
@@ -50,6 +50,36 @@ export function quickJumpToCss(currentFile: string): string {
 
 export function quickJumpToVue(currentFile: string): string {
   return quickJumpByExtensions(currentFile, ['.vue', '.html']);
+}
+
+/** 从当前文件所在目录逐层向上查找，包含工作区根目录或文件系统根目录。 */
+export function quickJumpToPackageJson(currentFile: string, workspaceRoot?: string): string {
+  let currentDir = dirname(resolve(currentFile));
+  const root = workspaceRoot ? resolve(workspaceRoot) : parse(currentDir).root;
+  let relativePath = relative(root, currentDir);
+
+  while (relativePath !== '..' && !relativePath.startsWith(`..${sep}`) && !isAbsolute(relativePath)) {
+    const packageJsonPath = join(currentDir, 'package.json');
+    try {
+      if (statSync(packageJsonPath).isFile()) {
+        return packageJsonPath;
+      }
+    } catch (error) {
+      const { code } = error as { code?: string };
+      if (code !== 'ENOENT' && code !== 'ENOTDIR') {
+        throw error;
+      }
+    }
+
+    if (relativePath === '') {
+      break;
+    }
+
+    currentDir = dirname(currentDir);
+    relativePath = relative(root, currentDir);
+  }
+
+  return '';
 }
 
 export function quickJumpToIndex(currentFile: string, rootPath: string): string {

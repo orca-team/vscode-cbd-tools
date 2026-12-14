@@ -22,6 +22,7 @@
     "onCommand:cbd-tools.quick-jump-to-css",
     "onCommand:cbd-tools.quick-jump-to-vue",
     "onCommand:cbd-tools.quick-jump-to-index",
+    "onCommand:cbd-tools.quick-jump-to-package-json",
     "onCommand:cbd-tools.toggle-bak-extension",
     "onStartupFinished"
   ],
@@ -46,6 +47,10 @@
       {
         "command": "cbd-tools.quick-jump-to-index",
         "title": "快速跳转至外层 Index 文件"
+      },
+      {
+        "command": "cbd-tools.quick-jump-to-package-json",
+        "title": "快速跳转至 package.json"
       },
       {
         "command": "cbd-tools.toggle-bak-extension",
